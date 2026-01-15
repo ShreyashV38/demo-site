@@ -36,3 +36,51 @@
     transform: rotate(360deg);
   }
 }
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8fafc; /* Very light grey background */
+  color: #1a1a1a;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px 40px 20px;
+  box-sizing: border-box;
+}
+
+/* STATS GRID (4 Columns) */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* CONTENT GRID (2 Columns: Alerts | Map) */
+.content-grid {
+  display: grid;
+  /* Alerts take 1 part, Map takes 3 parts */
+  grid-template-columns: 1fr 3fr; 
+  gap: 20px;
+  height: 500px; /* Fixed height for the dashboard view */
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .content-grid { grid-template-columns: 1fr; grid-template-rows: auto 400px; height: auto; }
+  .map-section { order: -1; } /* On tablets, put map on top */
+}
+
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: 1fr; }
+}
